@@ -1,166 +1,220 @@
 #include <stdio.h>
 #include "matrixfunc.h"
-int main() {
-char n;
-int ch;
-int rows = 0, cols = 0;
-while(1) {
-printf("a\tЗадать размер матрицы (строки, столбцы)\n");
-printf("b\tЗаполнить матрицу\n");
-printf("c\tПредставление матрицы\n");
-printf("d\tОпределить минимальный элемент матрицы\n");
-printf("e\tОпределиь количество элементов в диапазоне k-m\n");
-printf("f\tВычислить сумму элементов строк в диапазоне k-m\n");
-printf("g\tВыход\n");
-printf("Выберите пункт: ");
-int f = scanf(" %c", &n);
-  if (f == -1) {
-    printf("EOF\n");
-    return 0;
-  }
-  else if (f == 0) {
-    printf("ERR\n");
-    while(getchar() != '\n') {}
-    continue;
-  }
-  switch(n) {
-  case 'g':
-    return 0;
-  case 'a': {
-    printf("Задайте размер матрицы\n");
-    int s = scanf("%d %d", &rows, &cols);
-    if (s == -1) {
+int main()
+{
+  char n;
+  int ch;
+  int rows = 0, cols = 0;
+  while (1)
+  {
+    printf("a\tЗадать размер матрицы (строки, столбцы)\n");
+    printf("b\tЗаполнить матрицу\n");
+    printf("c\tПредставление матрицы\n");
+    printf("d\tОпределить минимальный элемент матрицы\n");
+    printf("e\tОпределиь количество элементов в диапазоне k-m\n");
+    printf("f\tВычислить сумму элементов строк в диапазоне k-m\n");
+    printf("g\tВыход\n");
+    printf("Выберите пункт: ");
+    int f = scanf(" %c", &n);
+    if (f == -1)
+    {
       printf("EOF\n");
       return 0;
     }
-    else if (s == 0 || s != 2 || rows <= 0 || cols <= 0) {
+    else if (f == 0)
+    {
       printf("ERR\n");
-      while(getchar() != '\n') {}
-      break;
-    }
-    break;
-  }
-if (rows == 0 || cols == 0) {
-  continue;
-}
-break;
-}
-int arr[rows * cols];
-while(1) {
-  printf("a\tЗадать размер матрицы (строки, столбцы)\n");
-  printf("b\tЗаполнить матрицу\n");
-  printf("c\tПредставление матрицы\n");
-  printf("d\tОпределить минимальный элемент матрицы\n");
-  printf("e\tОпределиь количество элементов в диапазоне k-m\n");
-  printf("f\tВычислить сумму элементов строк в диапазоне k-m\n");
-  printf("g\tВыход\n");
-  printf("Выберите пункт: ");
-  int f = scanf(" %c", &n);
-    if (f == -1) {
-      printf("EOF\n");
-      return 0;
-    }
-    else if (f == 0) {
-      printf("ERR\n");
-      while(getchar() != '\n') {}
+      while (getchar() != '\n')
+      {
+      }
       continue;
     }
-  switch (n) {
-  case 'b': {
-    int i = 0;
-    int t;
-    while(i < (rows * cols)) {
-      int s = scanf("%d", &t);
-      if (s == -1) {
+    switch (n)
+    {
+    case 'g':
+      return 0;
+    case 'a':
+    {
+      printf("Задайте размер матрицы\n");
+      int s = scanf("%d %d", &rows, &cols);
+      if (s == -1)
+      {
         printf("EOF\n");
         return 0;
       }
-      else if (s == 0) {
+      else if (s == 0 || s != 2 || rows <= 0 || cols <= 0)
+      {
         printf("ERR\n");
-        while(getchar() != '\n') {}
-        rows = 0;
-        cols = 0;
+        while (getchar() != '\n')
+        {
+        }
         break;
       }
-      *(arr + i) = t;
-      i++;
+      break;
+    }
+      if (rows == 0 || cols == 0)
+      {
+        continue;
       }
-      printf("Матрица заполнена\n");
       break;
-  }
-  case 'c': {
-    int i = 0;
-    while(i < rows) {
-      int j = 0;
-      while (j < cols) {
-        printf("%d ", *(arr + i * cols + j));
-       j++;
+    }
+    int arr[rows * cols];
+    while (1)
+    {
+      printf("a\tЗадать размер матрицы (строки, столбцы)\n");
+      printf("b\tЗаполнить матрицу\n");
+      printf("c\tПредставление матрицы\n");
+      printf("d\tОпределить минимальный элемент матрицы\n");
+      printf("e\tОпределиь количество элементов в диапазоне k-m\n");
+      printf("f\tВычислить сумму элементов строк в диапазоне k-m\n");
+      printf("g\tВыход\n");
+      printf("Выберите пункт: ");
+      int f = scanf(" %c", &n);
+      printf("\n");
+      if (f == -1)
+      {
+        printf("EOF\n");
+        return 0;
       }
-    printf("\n");
-    i++;
+      else if (f == 0)
+      {
+        printf("ERR\n");
+        while (getchar() != '\n')
+        {
+        }
+        continue;
+      }
+      switch (n)
+      {
+      case 'b':
+      {
+        size_t i = 0;
+        int t;
+        printf("Введите значения матрицы: \n");
+        while (i < rows)
+        {
+          size_t j = 0;
+          while (j < cols) {
+            printf("[%zu][%zu]: ", i, j);
+            int s = scanf("%d", &t);
+            if (s == -1)
+          {
+            printf("EOF\n");
+            return 0;
+          }
+          else if (s == 0)
+          {
+            printf("ERR\n");
+            while (getchar() != '\n')
+            {
+            }
+            rows = 0;
+            cols = 0;
+            break;
+          }
+          *(arr + i * cols + j) = t;
+          j++;
+        }
+        i++;
+      }
+      if (rows > 0) {
+        printf("Матрица заполнена\n");
+      }
+        break;
+      }
+      case 'c':
+      {
+        int i = 0;
+        while (i < rows)
+        {
+          int j = 0;
+          while (j < cols)
+          {
+            printf("%p %d ", arr + i * cols + j, *(arr + i * cols + j));
+            j++;
+          }
+          printf("\n");
+          i++;
+        }
+        break;
+      }
+      case 'd':
+        int min = findmin(arr, rows, cols);
+        printf("Минимальный элемент: %d\n", min);
+        break;
+      case 'e':
+      {
+        printf("Введите k и m\n");
+        int k;
+        int m;
+        f = scanf("%d %d", &k, &m);
+        printf("\n");
+        if (f == -1)
+        {
+          printf("EOF\n");
+          return 0;
+        }
+        else if (f == 0 || f != 2)
+        {
+          printf("ERR\n");
+          while (getchar() != '\n')
+          {
+          }
+          break;
+        }
+        int count = findcount(arr, rows, cols, k, m);
+        if (count == -1)
+        {
+          printf("ERR\n");
+          break;
+        }
+        else
+        {
+          printf("Kоличество элементов в диапазоне k-m: %d\n", count);
+        }
+        break;
+      }
+      case 'f': {
+        int k;
+        int m;
+        printf("Введите k и m\n");
+        f = scanf("%d %d", &k, &m);
+        printf("\n");
+        if (f == -1)
+        {
+          printf("EOF\n");
+          return 0;
+        }
+        else if (f == 0 || f != 2)
+        {
+          printf("ERR\n");
+          while (getchar() != '\n')
+          {
+          }
+          break;
+        }
+        int sum = findsum(arr, rows, cols, k, m);
+        if (sum == -1)
+        {
+          printf("ERR\n");
+          break;
+        }
+        else
+        {
+          printf("Cуммa элементов строк в диапазоне k-m: %d\n", sum);
+        }
+        break;
+      }
+      case 'g':
+        return 0;
+      default:
+        printf("ERR\n");
+        while (getchar() != '\n')
+        {
+        }
+        break;
+      }
     }
-    break;
   }
-  case 'd':
-    int min = findmin(arr, rows, cols);
-    printf("Минимальный элемент: %d\n", min);
-    break;
-  case 'e': {
-    printf("Введите k и m\n");
-    int k;
-    int m;
-    f = scanf("%d %d", &k, &m);
-    if (f == -1) {
-      printf("EOF\n");
-      return 0;
-    }
-  else if (f == 0 || f != 2) {
-      printf("ERR\n");
-      while(getchar() != '\n') {}
-      break;
-    }
-    int count = findcount(arr, rows, cols, k, m);
-    if (count == -1) {
-      printf("ERR\n");
-      break;
-    }
-    else {
-      printf("Kоличество элементов в диапазоне k-m: %d\n", count);
-    }
-    break;
-  }
-  case 'f': {
-    int k;
-    int m;
-    printf("Введите k и m\n");
-    f = scanf("%d %d", &k, &m);
-    if (f == -1) {
-    printf("EOF\n");
-    return 0;
-  }
-  else if (f == 0 || f != 2) {
-    printf("ERR\n");
-    while(getchar() != '\n') {}
-    break;
-  }
-    int sum = findsum(arr, rows, cols, k, m);
-if (sum == -1) {
-      printf("ERR\n");
-      break;
-    }
-    else {
-      printf("Cуммa элементов строк в диапазоне k-m: %d\n", sum);
-    }
-    break;
-  }
-  case 'g':
-    return 0;
-  default:
-     printf("ERR\n");
-     while(getchar() != '\n') {}
-     break;
-  }
-}
-}
-return 0;
+  return 0;
 }
