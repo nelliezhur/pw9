@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stddef.h>
 #include "matrixfunc.h"
-int findmin(int *matptr, size_t rows, size_t cols) {
+int findmin(const int *matptr, size_t rows, size_t cols) {
   int min = *matptr;
   size_t i = 1;
   while(i < (rows * cols)) {
@@ -12,7 +12,7 @@ int findmin(int *matptr, size_t rows, size_t cols) {
     return min;
   }
 }
-int findcount(int *matptr, size_t rows, size_t cols, int k, int m) {
+int findcount(const int *matptr, size_t rows, size_t cols, int k, int m) {
   if (k > m) {
     return -1;
   }
@@ -26,7 +26,7 @@ int findcount(int *matptr, size_t rows, size_t cols, int k, int m) {
   }
   return count;
 }
-int findsum(int *matptr, size_t rows, size_t cols, int k, int m) {
+int findsum(const int *matptr, size_t rows, size_t cols, int k, int m) {
   if (k > m || k < 0 || m >= rows) {
     return -1;
   }
