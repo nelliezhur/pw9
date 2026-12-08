@@ -58,7 +58,8 @@ int main()
       }
       break;
     }
-    int arr[rows * cols];
+    int arr[rows][cols];
+    int full = 0;
     while (1)
     {
       printf("a\tЗадать размер матрицы (строки, столбцы)\n");
@@ -110,27 +111,33 @@ int main()
             }
             rows = 0;
             cols = 0;
+            full = 0;
             break;
           }
-          *(arr + i * cols + j) = t;
+          arr[i][j] = t;
           j++;
         }
         i++;
       }
       if (rows > 0) {
+        full = 1;
         printf("Матрица заполнена\n");
       }
         break;
       }
       case 'c':
       {
+        if (full == 0) {
+          printf("ERR\n");
+          break;
+        }
         int i = 0;
         while (i < rows)
         {
           int j = 0;
           while (j < cols)
           {
-            printf("%p %d ", arr + i * cols + j, *(arr + i * cols + j));
+            printf("%p %d ", &arr[i][j], arr[i][j]);
             j++;
           }
           printf("\n");
@@ -139,11 +146,21 @@ int main()
         break;
       }
       case 'd':
-        int min = findmin(arr, rows, cols);
+      {
+        if (full == 0) {
+          printf("ERR\n");
+          break;
+        }
+        int min = findmin(&arr[0][0], rows, cols);
         printf("Минимальный элемент: %d\n", min);
         break;
+      }
       case 'e':
       {
+        if (full == 0) {
+          printf("ERR\n");
+          break;
+        }
         printf("Введите k и m\n");
         int k;
         int m;
@@ -162,7 +179,7 @@ int main()
           }
           break;
         }
-        int count = findcount(arr, rows, cols, k, m);
+        int count = findcount(&arr[0][0], rows, cols, k, m);
         if (count == -1)
         {
           printf("ERR\n");
@@ -175,6 +192,10 @@ int main()
         break;
       }
       case 'f': {
+        if (full == 0) {
+          printf("ERR\n");
+          break;
+        }
         int k;
         int m;
         printf("Введите k и m\n");
@@ -193,7 +214,7 @@ int main()
           }
           break;
         }
-        int sum = findsum(arr, rows, cols, k, m);
+        int sum = findsum(&arr[0][0], rows, cols, k, m);
         if (sum == -1)
         {
           printf("ERR\n");
